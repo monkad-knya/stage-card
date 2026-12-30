@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>只瞄準你</title>
+<meta name="claude:search" content="An interactive illustrated character card, in the style of an otome mobile game card. A singer on a crimson stage follows your finger, blinks, winks along his microphone and drops lines when tapped. Gold foil frame, falling petals, spotlights. Also: living card, Live2D-like card viewer, 動態卡面.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#2a060b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="只瞄準你">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
+<link rel="icon" href="assets/icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="card" aria-label="動態卡面">
+  <canvas id="stage" role="img" aria-label="舞台布幕前，黑髮男子拿著麥克風瞄準你，臉上貼著彩色 OK 繃"></canvas>
+
+  <header class="ui">
+    <div id="rank"><b>SSR</b><span id="stars" aria-label="六星"></span></div>
+    <div id="kind" title="歌聲">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18.5"/><g transform="rotate(38 20 20)"><rect x="15.200" y="7" width="9.600" height="11" rx="4.800"/><path d="M15.200 12.500h9.600M17 18l1.200 14.500h3.600L23 18"/></g></svg>
+      <span>歌聲</span>
+    </div>
+  </header>
+
+  <p id="line" class="ui" aria-live="polite"><b id="who"></b><span id="say"></span></p>
+
+  <section id="plate" class="ui">
+    <div id="names">
+      <h1 id="title">只瞄準你</h1>
+      <p id="name">陸時聲</p>
+    </div>
+    <div id="heart">
+      <span>心動值</span>
+      <i><em id="bar"></em></i>
+      <b id="pts">0</b>
+    </div>
+    <nav>
+      <button id="aim" type="button">瞄準我</button>
+      <button id="view" type="button">觀賞</button>
+      <button id="set" type="button">設定</button>
+    </nav>
+  </section>
+
+  <button id="back" type="button">顯示介面</button>
+
+  <p id="load">布幕準備中<span id="pct"></span></p>
+</main>
+
+<dialog id="sheet" aria-labelledby="sh">
+  <form method="dialog">
+    <h2 id="sh">設定</h2>
+    <label for="inName">他的名字<input id="inName" maxlength="8" autocomplete="off"></label>
+    <label for="inTitle">卡片名稱<input id="inTitle" maxlength="8" autocomplete="off"></label>
+    <label for="inPetal">花瓣多寡<input id="inPetal" type="range" min="0" max="100" step="5"></label>
+    <button id="gyro" type="button" hidden>開啟傾斜感應</button>
+    <div id="install" hidden>
+      <h3>放到主畫面</h3>
+      <p id="how"></p>
+      <button id="add" type="button" hidden>安裝</button>
+    </div>
+    <div class="row"><button id="reset" type="button">恢復預設</button><button value="ok" class="go">完成</button></div>
+  </form>
+</dialog>
+<script src="app.js"></script>
+</body>
+</html>
